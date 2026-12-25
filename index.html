@@ -12,6 +12,10 @@
         Check Browser
     </button>
 
+   <button onclick="shareResults()">
+       Share Test Results
+   </button>
+
     <pre id="result"></pre>
 
     <script>
@@ -20,6 +24,25 @@
                 "Browser: " + navigator.userAgent +
                 "\nHTTPS: " + window.isSecureContext;
         }
+       
+     async function shareResults() {
+       const result = document.getElementById("result").textContent;
+
+     if (!result) {
+         alert("Please check the browser first.");
+         return;
+     }
+
+     if (navigator.share) {
+         await navigator.share({
+             title: "Android Security Test",
+             text: result
+         });
+     } else {
+         await navigator.clipboard.writeText(result);
+         alert("Results copied.");
+     }
+   }
     </script>
 </body>
 </html>
