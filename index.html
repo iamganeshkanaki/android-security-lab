@@ -12,6 +12,12 @@
         Check Browser
     </button>
 
+   <button onclick="checkPermissions()">
+    Check Permissions
+   </button>
+
+   <pre id="permissions"></pre>
+
    <button onclick="shareResults()">
        Share Test Results
    </button>
@@ -43,6 +49,29 @@
          alert("Results copied.");
      }
    }
+   async function checkPermissions() {
+    const permissions = [
+        "geolocation",
+        "camera",
+        "microphone"
+    ];
+
+    let output = "";
+
+    for (const name of permissions) {
+        try {
+            const permission =
+                await navigator.permissions.query({ name });
+
+            output += `${name}: ${permission.state}\n`;
+
+        } catch (error) {
+            output += `${name}: Not supported\n`;
+        }
+    }
+
+    document.getElementById("permissions").textContent = output;
+}
     </script>
 </body>
 </html>
