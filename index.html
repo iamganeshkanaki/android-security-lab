@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Android Security Test</title>
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+</head>
+<body>
+    <h2>Android Security Test</h2>
+
+    <button onclick="checkDevice()">
+        Check Browser
+    </button>
+
+    <pre id="result"></pre>
+
+    <script>
+        function checkDevice() {
+            document.getElementById("result").textContent =
+                "Browser: " + navigator.userAgent +
+                "\nHTTPS: " + window.isSecureContext;
+        }
+    </script>
+</body>
+</html>
